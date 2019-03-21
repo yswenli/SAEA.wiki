@@ -1,56 +1,83 @@
-# SAEA.Socket
+# ![Logo](/logo.jpg) SAEA.Socket
 
-SAEA.Socket is a high-performance IOCP framework based on dotnet standard 2.0; Src contains application test scenarios such as websocket, high-performance message queue, rpc, redis driver, Mvc WebApi, single-machine million-connection high-performance message server, large file transfer, etc.. 
-Reference components that search for saea in nuget, or enter the command Install-Package SAEA.Sockets-Version 3.3.1.2 directly
+[![NuGet version (Newtonsoft.Json)](https://img.shields.io/nuget/v/SAEA.Sockets.svg?style=flat-square)](https://www.nuget.org/packages?q=saea)
+[![License](https://img.shields.io/badge/license-Apache%202-4EB1BA.svg)](https://www.apache.org/licenses/LICENSE-2.0.html)
 
-SAEA.Socket是一个高性能IOCP框架，基于dotnet standard 2.0；Src中含有其应用测试场景，例如websocket、高性能消息队列、rpc、redis驱动、Mvc WebApi、单机百万连接高性能消息服务器、大文件传输等
 
- IOCP
- FileTransfer
- MessageSocket
- QueueSocket
- MVC
- RPC
- Websocket
- RedisDrive
-引用组件，可以在nuget中搜索saea，或者直接输入命令
+SAEA.Socket is an IOCP high-performance TCP network framework based on dotnet standard 2.0; Src contains its application scenarios, such as large file transfer, websocket client and server, high-performance message queue, rpc, redis driver, httpserver,MQTT, Mvc, single-machine million-connected high-performance message server, etc. <br/>
+Reference components that search for saea in nuget, or enter the command Install-Package SAEA.Sockets-Version 3.3.3.5 directly
 
-Install-Package SAEA.Sockets -Version 3.3.1.2
+SAEA.Socket是一个IOCP高性能tcp网络框架，基于dotnet standard 2.0；Src中含有其应用场景，例如大文件传输、websocket client and server、高性能消息队列、rpc、redis驱动、httpserver、MQTT、Mvc、单机百万连接高性能消息服务器等<br/>
+
+- [x] IOCP
+- [x] FileTransfer
+- [x] MessageSocket
+- [x] QueueSocket
+- [x] MVC
+- [x] RPC
+- [x] Websocket
+- [x] RedisDrive
+- [x] MQTT
+
+## Reference component
+
+引用组件，可以在nuget中搜索saea，或者直接输入命令 
+```
+Install-Package SAEA.Sockets -Version 3.3.3.5
+```
 nuget url: https://www.nuget.org/packages?q=saea
 
-WebRedisManager is also a redis management tool based on this. See https://www.cnblogs.com/yswenli/p/9460527.html git source: https://github.com/yswenli/WebRedisManager.
+<img src="https://github.com/yswenli/SAEA/blob/master/saea.nuget.png?raw=true" />
 
-WebRedisManager也是基于此的一款redis管理工具，具体可参见：https://www.cnblogs.com/yswenli/p/9460527.html git源码：https://github.com/yswenli/WebRedisManager
+------
 
-GFF一款仿QQ通信程序同样基于此，具体可参见:https://github.com/yswenli/GFF
+# Example
 
-FileTransfer
-saea.filesocket usage
+## FileTransfer
+
+### saea.filesocket usage
+
+```csharp
 var fileTransfer = new FileTransfer(filePath);
 fileTransfer.OnReceiveEnd += _fileTransfer_OnReceiveEnd;
 fileTransfer.OnDisplay += _fileTransfer_OnDisplay;
 //send file
 fileTransfer.SendFile(string fileName, string ip)
-QueueTest
-saea.queue server usage
+```
+## QueueTest
+
+### saea.queue server usage
+
+```csharp
 var server = new QServer();
 server.Start();
-saea.queue producer usage
+```
+### saea.queue producer usage
+
+```csharp
 var ipPort = "127.0.0.1:39654";
 QClient producer = new QClient("productor_" + Guid.NewGuid().ToString("N"), ipPort);
 producer.OnError += Producer_OnError;
 producer.OnDisconnected += Client_OnDisconnected;
 producer.Connect();
 producer.Publish(topic, msg);
-saea.queue consumer usage
+```
+
+### saea.queue consumer usage
+
+```csharp
 var ipPort = "127.0.0.1:39654";
 QClient consumer = new QClient("subscriber_" + Guid.NewGuid().ToString("N"), ipPort);
 consumer.OnMessage += Subscriber_OnMessage;
 consumer.OnDisconnected += Client_OnDisconnected;
 consumer.Connect();
 consumer.Subscribe(topic);
-WebSocket
-wsserver usage
+```
+
+## WebSocket
+### wsserver usage
+
+```csharp
 WSServer server = new WSServer();
 server.OnMessage += Server_OnMessage;
 server.Start();
@@ -60,7 +87,10 @@ private static void Server_OnMessage(string id, WSProtocal data)
     Console.WriteLine("WSServer 收到{0}的消息：{1}", ConsoleColor.Green, id, Encoding.UTF8.GetString(data.Content));
     server.Reply(id, data);
 }
-wsclient usage
+```
+### wsclient usage
+
+```csharp
 WSClient client = new WSClient();
 client.OnPong += Client_OnPong;
 client.OnMessage += Client_OnMessage;
@@ -70,20 +100,32 @@ client.Connect();
 client.Send("hello world!");
 client.Ping();
 client.Close();
-RedisTest
-https://github.com/yswenli/WebRedisManager
+```
 
-saea.redis usage
+## RedisTest
+
+<a href="https://github.com/yswenli/WebRedisManager" target="_blank">https://github.com/yswenli/WebRedisManager</a>
+
+### saea.redis usage
+
+```csharp
  var cnnStr = "server=127.0.0.1:6379;passwords=yswenli";
  RedisClient redisClient = new RedisClient(cnnStr);
  redisClient.Connect();
  redisClient.GetDataBase(1).Set("key", "val");
  var val = redisClient.GetDataBase().Get("key");
-SAEA.MVC
-https://github.com/yswenli/WebRedisManager
+```
 
-saea.mvc init usage
-SAEAMvcApplication mvcApplication = new SAEAMvcApplication(root: "/html/");
+## SAEA.MVC
+
+<a href="https://github.com/yswenli/SAEA.Rested" target="_blank">https://github.com/yswenli/SAEA.Rested</a>
+
+### saea.mvc init usage
+
+```csharp
+
+var mvcConfig = SAEAMvcApplicationConfigBuilder.Read();
+SAEAMvcApplication mvcApplication = new SAEAMvcApplication(mvcConfig);
 //设置默认控制器
 mvcApplication.SetDefault("home", "index");
 mvcApplication.SetDefault("index.html");
@@ -92,7 +134,11 @@ mvcApplication.SetForbiddenAccessList("/content/");
 mvcApplication.SetForbiddenAccessList(".jpg");
 
 mvcApplication.Start();
-saea.mvc controller usage
+```
+
+### saea.mvc controller usage
+
+```csharp
 [LogAtrribute]
 public class HomeController : Controller
 {          
@@ -130,8 +176,12 @@ public class HomeController : Controller
 		return Content($"ok！name：{name}");
 	}
 }
-SAEA.RPC
-saea.rpc service usage
+```
+
+## SAEA.RPC
+### saea.rpc service usage
+
+```csharp
 var sp = new ServiceProvider();
 sp.OnErr += Sp_OnErr;
 sp.Start();
@@ -144,19 +194,32 @@ public class HelloService
 		return "saea.rpc hello!"
 	}
 }
-saea.rpc client usage
+```
+
+### saea.rpc client usage
+
+```csharp
 var url = "rpc://127.0.0.1:39654";
 RPCServiceProxy cp = new RPCServiceProxy(url);
 cp.OnErr += Cp_OnErr;
 cp.HelloService.Hello();
-SAEA.Message
-saea.message server usage
+```
+
+## SAEA.Message
+
+### saea.message server usage
+
+```csharp
 MessageServer server = new MessageServer(1024, 1000 * 1000, 30 * 60 * 1000);
 
 server.OnDisconnected += Server_OnDisconnected;
 
 server.Start();
-saea.message client usage
+```
+
+### saea.message client usage
+
+```csharp
 var cc1 = new MessageClient();
 cc1.OnPrivateMessage += Client_OnPrivateMessage;
 cc1.Connect();
@@ -182,12 +245,66 @@ cc1.SendGroupMessage(groupName, "群主广播了！");
 
 //退群
 cc2.SendRemoveGroup(groupName);
-Instance screenshot
+
+```
+
+## SAEA.MQTT
+
+### saea.mqtt server usage
+
+```csharp
+var serverOptions = new MqttServerOptionsBuilder().Build();
+
+server.ApplicationMessageReceived += Server_ApplicationMessageReceived;
+
+await server.StartAsync(serverOptions)
+
+private static void Server_ApplicationMessageReceived(object sender, MQTT.Event.MqttMessageReceivedEventArgs e)
+{
+    Console.ForegroundColor = ConsoleColor.DarkGreen;
+
+    Console.WriteLine($"Server收到消息，ClientId:{e.ClientId}，{Encoding.UTF8.GetString(e.ApplicationMessage.Payload)}");
+}
+```
+### saea.mqtt client usage
+
+```csharp
+var client = factory.CreateMqttClient();
+
+var clientOptions = new MqttClientOptionsBuilder().WithTcpServer("127.0.0.1").Build();
+
+client.ApplicationMessageReceived += Client_ApplicationMessageReceived;
+
+await client.ConnectAsync(clientOptions);
+
+client.SubscribeAsync("test/topic").GetAwaiter().GetResult();
+
+client.PublishAsync("test/topic", "hello").GetAwaiter().GetResult();
 
 
+private static void Client_ApplicationMessageReceived(object sender, MQTT.Event.MqttMessageReceivedEventArgs e)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+	
+    Console.WriteLine($"client:{e.ClientId}收到消息:{Encoding.UTF8.GetString(e.ApplicationMessage.Payload)}");
+}
 
+```
 
+## Instance screenshot
 
+<img src="https://github.com/yswenli/SAEA/blob/master/FileSocketTest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/QueueSocketTest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/SAEA.MVC.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/SAEA.MVCTest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/SAEA.RedisTest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/SAEA.WebAPITest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/WebsocketTest.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/redis%20cluster%20test.png?raw=true" /><br/>
+<img src="https://github.com/yswenli/SAEA/blob/master/rpc.png?raw=true" /><br/>
 
+## More
 
+WebRedisManager也是基于此的一款redis管理工具，具体可参见：https://www.cnblogs.com/yswenli/p/9460527.html git源码：https://github.com/yswenli/WebRedisManager
 
+GFF一款仿QQ通信程序同样基于此，具体可参见:https://github.com/yswenli/GFF 
